@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add source refund info to stock picking form view -->
+    <record id="view_picking_form_inherit_auto_stock" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.auto.stock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add refund info button in header -->
+            <xpath expr="//button[@name='action_toggle_is_locked']" position="before">
+                <button name="action_view_source_refund"
+                        type="object"
+                        string="View Source Refund"
+                        class="oe_highlight"
+                        invisible="not refund_move_id"
+                        groups="account.group_account_invoice"/>
+            </xpath>
+
+            <!-- Add auto-generated badge -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="refund_move_id" invisible="1"/>
+                <field name="is_auto_generated" invisible="1"/>
+                <div class="alert alert-info mb-0"
+                     role="alert"
+                     invisible="not is_auto_generated">
+                    <i class="fa fa-info-circle"/> This picking was automatically generated from
+                    <field name="refund_move_id" class="oe_inline" readonly="1"/>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Add filter for auto-generated pickings -->
+    <record id="view_picking_internal_search_inherit_auto_stock" model="ir.ui.view">
+        <field name="name">stock.picking.search.inherit.auto.stock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//filter[@name='late']" position="after">
+                <separator/>
+                <filter string="Auto-generated from Refunds"
+                        name="auto_generated"
+                        domain="[('is_auto_generated', '=', True)]"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

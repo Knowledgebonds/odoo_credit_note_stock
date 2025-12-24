@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Auto Stock from Refunds</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature-card h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .workflow {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .workflow-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+        }
+        .workflow-icon {
+            font-size: 2em;
+            margin-right: 15px;
+            min-width: 50px;
+            text-align: center;
+        }
+        .arrow {
+            font-size: 1.5em;
+            margin: 10px auto;
+            text-align: center;
+            color: #667eea;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        ul {
+            line-height: 2;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Auto Stock from Refunds</h1>
+        <p>Streamline your returns process with automatic stock movement creation</p>
+    </div>
+
+    <div class="section">
+        <h2>What Does This Module Do?</h2>
+        <p>
+            This module automatically creates stock movements when you post customer credit notes or vendor returns,
+            eliminating manual data entry and ensuring consistency between accounting and inventory.
+        </p>
+
+        <div class="workflow">
+            <div class="workflow-item">
+                <div class="workflow-icon">📋</div>
+                <div>
+                    <strong>Customer Credit Note</strong><br>
+                    Post a credit note for returned products
+                </div>
+            </div>
+            <div class="arrow">⬇️</div>
+            <div class="workflow-item">
+                <div class="workflow-icon">📦</div>
+                <div>
+                    <strong>Auto-generated Delivery Order</strong><br>
+                    System creates outgoing delivery automatically
+                </div>
+            </div>
+        </div>
+
+        <div class="workflow">
+            <div class="workflow-item">
+                <div class="workflow-icon">💰</div>
+                <div>
+                    <strong>Vendor Return/Refund</strong><br>
+                    Post a refund for products returned to supplier
+                </div>
+            </div>
+            <div class="arrow">⬇️</div>
+            <div class="workflow-item">
+                <div class="workflow-icon">📥</div>
+                <div>
+                    <strong>Auto-generated Receipt</strong><br>
+                    System creates incoming receipt automatically
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🚀 Automatic Creation</h3>
+                <p>Stock pickings are created instantly when you post credit notes or refunds</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔗 Full Traceability</h3>
+                <p>Complete link between accounting documents and stock movements</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚙️ Configurable</h3>
+                <p>Enable or disable automation per company from settings</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏢 Multi-Company</h3>
+                <p>Works seamlessly in multi-company environments</p>
+            </div>
+            <div class="feature-card">
+                <h3>🛡️ Safe & Reliable</h3>
+                <p>Comprehensive error handling and validation</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Smart Filtering</h3>
+                <p>Only processes storable products automatically</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>How to Use</h2>
+
+        <h3>Configuration</h3>
+        <ol>
+            <li>Go to <strong>Inventory → Configuration → Settings</strong></li>
+            <li>Find <strong>Automatic Stock Movements</strong> section</li>
+            <li>Enable <strong>Auto-create Stock Pickings</strong></li>
+            <li>Save settings</li>
+        </ol>
+
+        <h3>For Customer Returns</h3>
+        <ol>
+            <li>Create a customer credit note</li>
+            <li>Add returned products to invoice lines</li>
+            <li>Post the credit note</li>
+            <li>Delivery order is created automatically!</li>
+        </ol>
+
+        <h3>For Vendor Returns</h3>
+        <ol>
+            <li>Create a vendor refund</li>
+            <li>Add returned products to bill lines</li>
+            <li>Post the refund</li>
+            <li>Receipt is created automatically!</li>
+        </ol>
+
+        <div class="highlight">
+            <strong>💡 Pro Tip:</strong> View auto-generated pickings directly from the credit note
+            using the smart button at the top of the form!
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Benefits</h2>
+        <ul>
+            <li>✅ <strong>Save Time:</strong> No more manual stock picking creation</li>
+            <li>✅ <strong>Reduce Errors:</strong> Automatic data transfer eliminates typos</li>
+            <li>✅ <strong>Improve Accuracy:</strong> Inventory always matches accounting</li>
+            <li>✅ <strong>Better Traceability:</strong> Clear audit trail from refund to stock movement</li>
+            <li>✅ <strong>Increase Efficiency:</strong> Streamlined returns workflow</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Requirements</h2>
+        <p>This module requires the following modules to be installed:</p>
+        <div>
+            <span class="badge">account</span>
+            <span class="badge">stock</span>
+            <span class="badge">sale_stock</span>
+            <span class="badge">purchase_stock</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Technical Information</h2>
+        <p><strong>Version:</strong> 18.0.1.0.0</p>
+        <p><strong>License:</strong> LGPL-3</p>
+        <p><strong>Odoo Version:</strong> 18.0</p>
+    </div>
+
+</body>
+</html>
